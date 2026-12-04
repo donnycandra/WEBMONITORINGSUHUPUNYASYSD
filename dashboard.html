@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard · Monitor SBS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Tahap 3: Dashboard Monitoring Real-Time -->
+  <div class="app-shell">
+    <div class="sb-backdrop" onclick="bukaTutupSidebar()"></div>
+
+    <aside id="sidebar">
+      <button type="button" class="sb-toggle" onclick="bukaTutupSidebar()" title="Tutup/buka sidebar" aria-label="Tutup sidebar" aria-expanded="true" aria-controls="sidebar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+
+      <div class="sb-brand">
+        <div class="sb-brand-inner">
+          <h1>Monitor SBS</h1>
+          <p>Pantau Kondisi ruangan secara real-time</p>
+        </div>
+      </div>
+
+      <p class="sb-section">Workspace</p>
+
+      <nav class="sb-nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" class="nav-btn nav-aktif">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          <span class="nav-label">Dashboard</span>
+        </a>
+        <a href="statistik.html" class="nav-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+          <span class="nav-label">Statistik</span>
+        </a>
+        <a href="profil.html" class="nav-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="nav-label">Profil User</span>
+        </a>
+      </nav>
+
+      <div class="sb-foot"><p>SBS Monitor</p><p>v1.0</p></div>
+    </aside>
+
+    <div class="app-body">
+      <div class="tkp-util">
+        <div class="tkp-util-promo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00aa5b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span><strong>Monitoring Real-Time + Kontrol AC Otomatis</strong> pada dashboard SBS</span>
+        </div>
+      </div>
+
+      <div class="tkp-navbar">
+        <div class="tkp-nav-main">
+          <div class="tkp-nav-left">
+            <button type="button" class="sb-toggle tkp-mob-toggle" onclick="bukaTutupSidebar()" title="Buka sidebar" aria-label="Buka sidebar" aria-expanded="false" aria-controls="sidebar">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <span class="tkp-mob-brand">Monitor SBS</span>
+          </div>
+
+          <div class="tkp-nav-right">
+            <a href="profil.html" class="tkp-chip-btn" title="Buka profil pengguna">
+              <span id="top-user-ava" class="tkp-mini-ava">AD</span>
+              <span id="top-user-nama">Administrator SBS</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="tkp-loc-row">
+          <a href="profil.html" class="tkp-loc-btn" title="Lokasi ruangan pemantauan">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#00aa5b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Lokasi ruangan</span>
+            <strong id="top-lokasi">Telkom University Surabaya</strong>
+          </a>
+        </div>
+      </div>
+
+      <main class="main">
+        <div class="tab-pane">
+          <header class="surface app-header">
+            <div>
+              <p class="eyebrow">SISTEM PREVENTIF</p>
+              <h2 class="app-title">Sick Building Syndrome</h2>
+              <p class="app-sub">Integrasi sensor ruangan dan kontrol AC otomatis</p>
+            </div>
+            <div class="conn-pill">
+              <span class="dot-8 dot-emerald"></span>
+              <span id="koneksi-badge">Menghubungkan...</span>
+            </div>
+          </header>
+
+          <section class="metrics-grid">
+            <article class="surface metric-card">
+              <div class="metric-head">
+                <p class="metric-label">Suhu ruangan</p>
+                <p id="badge-suhu" class="metric-badge">Stabil</p>
+              </div>
+              <div class="metric-val-row"><p id="val-suhu" class="metric-val">24.8</p><p class="metric-unit">°C</p></div>
+              <p class="metric-foot">Rentang nyaman 23–26°C</p>
+            </article>
+
+            <article class="surface metric-card">
+              <div class="metric-head">
+                <p class="metric-label">Kelembapan</p>
+                <p id="badge-lembap" class="metric-badge">Normal</p>
+              </div>
+              <div class="metric-val-row"><p id="val-lembap" class="metric-val">58</p><p class="metric-unit">%</p></div>
+              <p class="metric-foot">Ideal kelembapan 40–60%</p>
+            </article>
+
+            <article class="surface metric-card">
+              <div class="metric-head">
+                <p class="metric-label">Kontrol AC · Sismin 2</p>
+                <p class="metric-badge">Otomatis</p>
+              </div>
+              <div class="metric-ac-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span id="val-ac">Mode Normal</span>
+              </div>
+              <p class="metric-foot">Kontrol adaptif sedang aktif</p>
+            </article>
+          </section>
+
+          <section id="banner-kondisi" class="status-banner">
+            <div class="banner-body">
+              <p class="banner-eyebrow">INDIKATOR SISTEM MINIMUM 1</p>
+              <p id="teks-kondisi" class="banner-title">Suhu normal — ruangan sehat</p>
+              <p id="teks-saran" class="banner-desc">Kondisi ruangan baik. Pertahankan sirkulasi udara dan kebersihan ruangan.</p>
+            </div>
+            <div class="banner-pill">
+              <span id="dot-kondisi" class="dot-8 dot-emerald"></span>
+              <span id="badge-kondisi">Kondisi baik</span>
+            </div>
+          </section>
+
+          <section class="surface panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">RIWAYAT SENSOR</p>
+                <p class="panel-title">Laporan kondisi ruangan</p>
+                <p class="panel-sub"><span id="total-data">0</span> data tersimpan untuk analisis</p>
+              </div>
+              <div class="panel-actions">
+                <button type="button" class="btn-action btn-reset" onclick="hapusRiwayat()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14H7L5 6"/></svg>
+                  <span>Reset</span>
+                </button>
+                <button type="button" class="btn-action btn-csv" onclick="downloadCSV()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Unduh CSV</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <div class="grid-table">
+                <div class="th-cell">Waktu</div>
+                <div class="th-cell">Suhu</div>
+                <div class="th-cell">Kelembapan</div>
+                <div class="th-cell">Indikator kondisi</div>
+                <div class="th-cell">Tindakan AC</div>
+                <div id="tabel-riwayat" style="display:contents"></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="panel-simulator" class="sim-bar hidden">
+            <div class="sim-info">
+              <div>
+                <p class="sim-title">Simulator data sensor</p>
+                <p class="sim-sub">Uji respons sistem tanpa perangkat keras</p>
+              </div>
+            </div>
+            <div class="sim-btns">
+              <button type="button" class="sim-btn" onclick="simulasiKirimData(25,50,1)"><span class="dot-8" style="background:#00aa5b"></span>Normal</button>
+              <button type="button" class="sim-btn" onclick="simulasiKirimData(28,70,2)"><span class="dot-8" style="background:#ffab00"></span>Hangat</button>
+              <button type="button" class="sim-btn" onclick="simulasiKirimData(32,85,3)"><span class="dot-8" style="background:#f94d63"></span>Panas</button>
+              <button type="button" class="sim-btn" onclick="simulasiKirimData(25,72,4)"><span class="dot-8" style="background:#eab308"></span>Lembap</button>
+              <button type="button" class="sim-btn" onclick="simulasiKirimData(20,74,5)"><span class="dot-8" style="background:#1976d2"></span>Dingin</button>
+              <button type="button" class="sim-btn" onclick="simulasiKirimData(19,88,6)"><span class="dot-8" style="background:#f94d63"></span>Sangat lembap</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/sensor.js"></script>
+  <script src="js/ekspor-xlsx.js"></script>
+</body>
+</html>

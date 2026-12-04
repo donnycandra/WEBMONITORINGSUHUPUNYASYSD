@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk · Monitor SBS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Tahap 2: Tampilan Login & Daftar Akun -->
+  <main class="login-page" aria-labelledby="login-judul">
+    <div class="login-kartu">
+      <div class="login-header">
+        <h2 id="login-judul" class="login-judul">Masuk ke Monitor SBS</h2>
+        <p class="login-sub">Masukkan akun dan password Anda untuk mengakses dashboard</p>
+      </div>
+
+      <div class="login-switch">
+        <button type="button" id="btn-mode-masuk" class="login-switch-btn aktif" onclick="gantiModeAuth('masuk')">Masuk</button>
+        <button type="button" id="btn-mode-daftar" class="login-switch-btn" onclick="gantiModeAuth('daftar')">Daftar Akun</button>
+      </div>
+
+      <form id="form-masuk" onsubmit="prosesMasuk(event)">
+        <div id="login-pesan" class="auth-pesan"></div>
+        <div class="auth-grup">
+          <label for="login-akun" class="auth-label">Akun (Username atau Email)</label>
+          <input id="login-akun" type="text" class="auth-input" placeholder="Contoh: admin" autocomplete="username" required autofocus />
+        </div>
+        <div class="auth-grup">
+          <label for="login-password" class="auth-label">Password</label>
+          <div class="auth-input-wrap">
+            <input id="login-password" type="password" class="auth-input" style="padding-right:2.5rem" placeholder="Masukkan password" autocomplete="current-password" required />
+            <button type="button" class="auth-toggle-pw" onclick="toggleLihatPassword('login-password')" aria-label="Tampilkan password" title="Tampilkan/sembunyikan password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="auth-btn-utama">Masuk ke Dashboard</button>
+      </form>
+
+      <form id="form-daftar" class="hidden" onsubmit="prosesDaftar(event)">
+        <div id="daftar-pesan" class="auth-pesan"></div>
+        <div class="auth-grup">
+          <label for="reg-nama" class="auth-label">Nama Lengkap</label>
+          <input id="reg-nama" type="text" class="auth-input" placeholder="Masukkan nama lengkap" required />
+        </div>
+        <div class="auth-grup">
+          <label for="reg-jk" class="auth-label">Jenis Kelamin</label>
+          <select id="reg-jk" class="auth-input" required>
+            <option value="Laki-laki">Laki-laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+        <div class="auth-grup">
+          <label for="reg-akun" class="auth-label">Akun (Username)</label>
+          <input id="reg-akun" type="text" class="auth-input" placeholder="Buat username akun" autocomplete="username" required />
+        </div>
+        <div class="auth-grup">
+          <label for="reg-password" class="auth-label">Password</label>
+          <div class="auth-input-wrap">
+            <input id="reg-password" type="password" class="auth-input" style="padding-right:2.5rem" placeholder="Minimal 4 karakter" autocomplete="new-password" minlength="4" required />
+            <button type="button" class="auth-toggle-pw" onclick="toggleLihatPassword('reg-password')" aria-label="Tampilkan password" title="Tampilkan/sembunyikan password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="auth-btn-utama">Daftar &amp; Masuk Dashboard</button>
+        <div class="login-info-demo">Akun demo lokal browser — jangan gunakan password pribadi Anda.</div>
+      </form>
+
+      <a href="index.html" class="login-kembali">&larr; Kembali ke tampilan awal</a>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
